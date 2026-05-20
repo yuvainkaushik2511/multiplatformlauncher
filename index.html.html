@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharmlok Sync — Launch Everywhere. Manage from One Place.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070B14;--bg2:#0D1220;--bg3:#111827;
+  --card:#131926;--card2:#1A2232;
+  --accent:#4F9CF9;--gold:#FFD700;--accent2:#38D9A9;
+  --text:#F0F4FF;--text2:#8899BB;--text3:#4A5A72;
+  --border:#1E2D44;--border2:#2A3D5A;
+  --success:#38D9A9;--warn:#FFD700;
+  --r:12px;--r2:8px;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,11,20,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5vw}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-ctas{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--r2);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;border:none}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#6BACFA;transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#1A1400;font-weight:700}
+.btn-gold:hover{background:#FFE44D;transform:translateY(-1px)}
+.btn-lg{padding:14px 28px;font-size:15px;border-radius:var(--r)}
+
+/* SECTIONS */
+section{padding:100px 5vw}
+.container{max-width:1200px;margin:0 auto}
+
+/* HERO */
+#hero{padding-top:140px;padding-bottom:80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,156,249,0.12) 0%,transparent 70%);top:-200px;left:50%;transform:translateX(-50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.25}
+.hero-content{position:relative;text-align:center;max-width:820px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,156,249,0.1);border:1px solid rgba(79,156,249,0.3);border-radius:100px;padding:6px 16px;font-size:13px;color:var(--accent);margin-bottom:28px}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:var(--font-head);font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;color:var(--text);margin-bottom:24px}
+h1 .accent{color:var(--accent)}
+h1 .gold{color:var(--gold)}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:var(--text2);max-width:580px;margin:0 auto 40px;line-height:1.7}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;padding-top:40px;border-top:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--text)}
+.stat-label{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* MARQUEE LOGOS */
+.marquee-section{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+.marquee-label{text-align:center;font-size:13px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.marquee-track{display:flex;gap:0;animation:marquee 30s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.platform-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border:1px solid var(--border);border-radius:100px;font-size:13px;font-weight:500;color:var(--text2);margin-right:12px;white-space:nowrap;background:var(--card)}
+.platform-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--success);flex-shrink:0}
+
+/* FEATURES */
+#features{background:var(--bg)}
+.section-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+h2{font-family:var(--font-head);font-size:clamp(28px,3.5vw,46px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:20px}
+.section-sub{font-size:17px;color:var(--text2);max-width:520px;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;border:2px solid var(--border);border-radius:var(--r)}
+.feature-card{background:var(--card);padding:36px 32px;transition:background .2s}
+.feature-card:hover{background:var(--card2)}
+.feature-card:nth-child(1){border-radius:calc(var(--r) - 2px) 0 0 0}
+.feature-card:nth-child(3){border-radius:0 calc(var(--r) - 2px) 0 0}
+.feature-card:nth-child(4){border-radius:0 0 0 calc(var(--r) - 2px)}
+.feature-card:nth-child(6){border-radius:0 0 calc(var(--r) - 2px) 0}
+.feat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+.feat-icon.blue{background:rgba(79,156,249,0.15);border:1px solid rgba(79,156,249,0.25)}
+.feat-icon.gold{background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.25)}
+.feat-icon.green{background:rgba(56,217,169,0.12);border:1px solid rgba(56,217,169,0.25)}
+.feature-card h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.feature-card p{font-size:14px;color:var(--text2);line-height:1.65}
+
+/* DASHBOARD PREVIEW */
+#preview{background:var(--bg2)}
+.preview-wrapper{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:48px;box-shadow:0 0 80px rgba(79,156,249,0.08)}
+.preview-bar{background:var(--bg3);padding:14px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.preview-dot{width:12px;height:12px;border-radius:50%}
+.preview-url{flex:1;background:var(--card);border-radius:6px;padding:6px 14px;font-size:12px;color:var(--text3);margin:0 16px}
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:500px}
+.dash-sidebar{background:var(--bg3);border-right:1px solid var(--border);padding:24px 0}
+.dash-sidebar-logo{padding:0 20px 20px;font-family:var(--font-head);font-size:15px;font-weight:800;border-bottom:1px solid var(--border);margin-bottom:12px}
+.dash-sidebar-logo span{color:var(--accent)}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;color:var(--text2);cursor:pointer;border-radius:0;transition:all .15s}
+.sidebar-item:hover,.sidebar-item.active{color:var(--text);background:rgba(79,156,249,0.08)}
+.sidebar-item.active{border-right:2px solid var(--accent);color:var(--accent)}
+.sidebar-icon{font-size:15px;width:18px;text-align:center}
+.dash-main{padding:24px;overflow:auto}
+.dash-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.dash-title{font-family:var(--font-head);font-size:18px;font-weight:700}
+.summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.sum-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:16px}
+.sum-label{font-size:11px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sum-val{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--text)}
+.sum-change{font-size:11px;margin-top:4px}
+.up{color:var(--success)}.down{color:#FF6B6B}
+.section-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px;font-family:var(--font-head)}
+.platform-mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px}
+.plat-mini{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.plat-mini-name{font-size:10px;font-weight:600;color:var(--text2)}
+.plat-mini-rev{font-size:12px;font-weight:700;color:var(--text)}
+.plat-mini-status{display:inline-block;font-size:9px;padding:2px 6px;border-radius:100px;font-weight:600}
+.connected{background:rgba(56,217,169,0.15);color:var(--success)}
+.notconn{background:rgba(74,90,114,0.3);color:var(--text3)}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-chart{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:14px}
+.mini-chart-label{font-size:11px;color:var(--text3);margin-bottom:10px;font-weight:500}
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:60px}
+.bar{flex:1;border-radius:3px 3px 0 0;transition:opacity .2s}
+.bar:hover{opacity:.7}
+.line-chart-svg{width:100%;height:60px}
+
+/* PRICING */
+#pricing{background:var(--bg)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:0 auto;margin-top:56px}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;position:relative;overflow:hidden}
+.price-card.featured{border-color:var(--accent);background:rgba(79,156,249,0.04)}
+.price-badge{position:absolute;top:20px;right:20px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:.05em}
+.price-name{font-family:var(--font-head);font-size:18px;font-weight:700;margin-bottom:8px}
+.price-amount{font-family:var(--font-head);font-size:40px;font-weight:800;color:var(--text);letter-spacing:-1px}
+.price-amount span{font-size:16px;font-weight:400;color:var(--text2)}
+.price-period{font-size:13px;color:var(--text2);margin-bottom:28px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.price-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2)}
+.price-features li::before{content:'✓';color:var(--success);font-weight:700;font-size:13px;flex-shrink:0}
+.price-card.featured .price-amount{color:var(--accent)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 5vw 40px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:14px;color:var(--text2);margin-top:12px;max-width:260px;line-height:1.7}
+.footer-col h4{font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:var(--text2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text3)}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* VIEW TOGGLE */
+.view-toggle{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;margin-bottom:32px;width:fit-content}
+.toggle-btn{padding:7px 20px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);font-family:var(--font-body);transition:all .15s}
+.toggle-btn.active{background:var(--accent);color:#fff}
+
+/* FULL DASHBOARD PAGE */
+#dashboard-page{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;overflow:auto}
+#dashboard-page.open{display:flex;flex-direction:column}
+.full-dash-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;flex-shrink:0}
+.full-dash-body{display:flex;flex:1;overflow:hidden}
+.full-sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;flex-shrink:0;overflow-y:auto}
+.full-main{flex:1;overflow:auto;padding:28px 32px}
+.full-section{margin-bottom:32px}
+.all-platforms-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.platform-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:all .2s}
+.platform-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.plat-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.plat-name{font-size:13px;font-weight:700;font-family:var(--font-head);color:var(--text)}
+.plat-emoji{font-size:22px;margin-bottom:6px}
+.plat-stat{font-size:11px;color:var(--text2);margin-top:2px}
+.plat-rev{font-size:15px;font-weight:700;font-family:var(--font-head);color:var(--text);margin:8px 0 10px}
+.plat-actions{display:flex;gap:6px}
+.mini-btn{font-size:10px;padding:4px 10px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font-body);transition:all .15s}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mini-btn.sync{background:rgba(79,156,249,0.1);border-color:rgba(79,156,249,0.3);color:var(--accent)}
+.product-table{width:100%;border-collapse:collapse;font-size:13px}
+.product-table th{background:var(--bg3);color:var(--text3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-weight:600}
+.product-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text2)}
+.product-table tr:hover td{background:var(--card)}
+.product-table td:first-child{color:var(--text);font-weight:500}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.05em}
+.active-badge{background:rgba(56,217,169,0.15);color:var(--success)}
+.low-badge{background:rgba(255,215,0,0.12);color:var(--gold)}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:10px}
+.review-platform{font-size:11px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.review-text{font-size:14px;color:var(--text2);line-height:1.6}
+.review-sentiment{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;margin-top:8px;padding:3px 10px;border-radius:100px}
+.positive{background:rgba(56,217,169,0.1);color:var(--success)}
+.stars{color:var(--gold);font-size:13px;margin-bottom:4px}
+.analytics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.anal-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+
+@media(max-width:900px){
+  .features-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .dash-layout{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  .summary-cards{grid-template-columns:repeat(2,1fr)}
+  .platform-mini-grid{grid-template-columns:repeat(3,1fr)}
+  .chart-row{grid-template-columns:1fr}
+  .all-platforms-grid{grid-template-columns:repeat(3,1fr)}
+  .analytics-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Dharmlok<span>Sync</span></div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#preview">Dashboard</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="#" class="btn btn-ghost" onclick="openDash(); return false;">View Dashboard</a>
+      <a href="#" class="btn btn-primary">Start Free Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container hero-content fade-in">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Now supporting 25+ marketplaces</div>
+    <h1>Launch and Manage Your Products Across <span class="gold">25+ Marketplaces</span> from <span class="accent">One Dashboard</span></h1>
+    <p class="hero-sub">Connect Amazon, Flipkart, Etsy and more. Track performance, manage listings, and scale your e-commerce business faster than ever.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn btn-gold btn-lg" onclick="openDash(); return false;">Start Free Demo →</a>
+      <a href="#preview" class="btn btn-ghost btn-lg">View Dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Marketplaces</div></div>
+      <div class="stat"><div class="stat-num">10k+</div><div class="stat-label">Sellers Onboarded</div></div>
+      <div class="stat"><div class="stat-num">₹240Cr+</div><div class="stat-label">GMV Tracked</div></div>
+      <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime SLA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <p class="marquee-label">Connected Marketplaces</p>
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container fade-in">
+    <p class="section-label">Why Dharmlok Sync</p>
+    <h2>Everything you need to<br>dominate every marketplace</h2>
+    <p class="section-sub">Stop juggling multiple seller panels. One platform, every channel, complete control.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon blue">🚀</div>
+        <h3>Multi-Platform Listing</h3>
+        <p>Publish your products to 25+ marketplaces simultaneously. One upload, instant distribution everywhere.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon gold">📊</div>
+        <h3>Unified Analytics</h3>
+        <p>See all your sales, revenue, and performance data in a single real-time dashboard. No more tab switching.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon green">⚡</div>
+        <h3>Real-Time Performance</h3>
+        <p>Track orders, revenue, and conversion rates as they happen across every platform you sell on.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon green">🔄</div>
+        <h3>Inventory Sync</h3>
+        <p>Never oversell. Stock levels update automatically across all platforms the moment a sale is made.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon blue">⭐</div>
+        <h3>Review Aggregation</h3>
+        <p>All your reviews from every marketplace in one feed. Sentiment analysis helps you respond smarter.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon gold">🤖</div>
+        <h3>AI Recommendations</h3>
+        <p>Coming soon: AI-powered pricing optimization and auto-listing to maximize revenue across channels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="preview">
+  <div class="container fade-in">
+    <p class="section-label">Product Preview</p>
+    <h2>Your command center<br>for every marketplace</h2>
+    <p class="section-sub">See exactly how your dashboard will look. Click to explore the full version.</p>
+    <div class="preview-wrapper">
+      <div class="preview-bar">
+        <div class="preview-dot" style="background:#FF5F57"></div>
+        <div class="preview-dot" style="background:#FEBC2E"></div>
+        <div class="preview-dot" style="background:#28C840"></div>
+        <div class="preview-url">app.dharmloksync.com/dashboard</div>
+        <a href="#" class="btn btn-primary" style="font-size:12px;padding:6px 14px;" onclick="openDash(); return false;">Open Full Dashboard →</a>
+      </div>
+      <div class="dash-layout">
+        <div class="dash-sidebar">
+          <div class="dash-sidebar-logo">Dharmlok<span>Sync</span></div>
+          <div class="sidebar-item active"><span class="sidebar-icon">🏠</span> Overview</div>
+          <div class="sidebar-item"><span class="sidebar-icon">🛒</span> Marketplaces</div>
+          <div class="sidebar-item"><span class="sidebar-icon">📦</span> Products</div>
+          <div class="sidebar-item"><span class="sidebar-icon">📈</span> Analytics</div>
+          <div class="sidebar-item"><span class="sidebar-icon">⭐</span> Reviews</div>
+          <div class="sidebar-item"><span class="sidebar-icon">🔗</span> API Keys</div>
+          <div class="sidebar-item"><span class="sidebar-icon">⚙️</span> Settings</div>
+        </div>
+        <div class="dash-main">
+          <div class="dash-topbar">
+            <div class="dash-title">Overview</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 14px;">Last 30 days ▾</button>
+              <button class="btn btn-primary" style="font-size:12px;padding:6px 14px;">+ Add Platform</button>
+            </div>
+          </div>
+          <div class="summary-cards">
+            <div class="sum-card"><div class="sum-label">Total Revenue</div><div class="sum-val">₹18.4L</div><div class="sum-change up">↑ 23% this month</div></div>
+            <div class="sum-card"><div class="sum-label">Total Orders</div><div class="sum-val">4,832</div><div class="sum-change up">↑ 18% this month</div></div>
+            <div class="sum-card"><div class="sum-label">Top Platform</div><div class="sum-val">Amazon</div><div class="sum-change" style="color:var(--accent)">₹7.2L revenue</div></div>
+            <div class="sum-card"><div class="sum-label">Revenue Growth</div><div class="sum-val">+23%</div><div class="sum-change up">vs last month</div></div>
+          </div>
+          <div class="section-title">Connected Platforms</div>
+          <div class="platform-mini-grid">
+            <div class="plat-mini"><div class="plat-mini-name">Amazon</div><div class="plat-mini-rev">₹7.2L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Flipkart</div><div class="plat-mini-rev">₹4.8L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Meesho</div><div class="plat-mini-rev">₹2.1L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Myntra</div><div class="plat-mini-rev">₹1.8L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Etsy</div><div class="plat-mini-rev">—</div><span class="plat-mini-status notconn">Not Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Nykaa</div><div class="plat-mini-rev">₹0.9L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">eBay</div><div class="plat-mini-rev">—</div><span class="plat-mini-status notconn">Not Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Walmart</div><div class="plat-mini-rev">—</div><span class="plat-mini-status notconn">Not Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">Shopify</div><div class="plat-mini-rev">₹1.6L</div><span class="plat-mini-status connected">● Connected</span></div>
+            <div class="plat-mini"><div class="plat-mini-name">JioMart</div><div class="plat-mini-rev">₹0.7L</div><span class="plat-mini-status connected">● Connected</span></div>
+          </div>
+          <div class="chart-row">
+            <div class="mini-chart">
+              <div class="mini-chart-label">Revenue by Platform (₹L)</div>
+              <div class="bar-chart" id="barChart"></div>
+            </div>
+            <div class="mini-chart">
+              <div class="mini-chart-label">Revenue Trend (30 days)</div>
+              <svg class="line-chart-svg" id="lineChart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container fade-in" style="text-align:center">
+    <p class="section-label">Pricing</p>
+    <h2>Simple, transparent pricing</h2>
+    <p class="section-sub" style="margin:0 auto">Scale from a single seller to an enterprise operation. Cancel anytime.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount">₹1,999<span>/mo</span></div>
+        <div class="price-period">For sellers getting started</div>
+        <ul class="price-features">
+          <li>List on 3 platforms</li>
+          <li>Basic analytics dashboard</li>
+          <li>Manual inventory sync</li>
+          <li>Email support</li>
+          <li>Up to 100 products</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;padding:13px">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">MOST POPULAR</div>
+        <div class="price-name">Pro</div>
+        <div class="price-amount">₹4,999<span>/mo</span></div>
+        <div class="price-period">For scaling brands & sellers</div>
+        <ul class="price-features">
+          <li>List on all 25+ platforms</li>
+          <li>Advanced analytics & reports</li>
+          <li>Auto inventory sync</li>
+          <li>Priority support (24/7)</li>
+          <li>Unlimited products</li>
+          <li>Review aggregation</li>
+          <li>API access</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px">Start Free Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="font-size:18px">Dharmlok<span style="color:var(--accent)">Sync</span></div>
+        <p>The unified marketplace management platform for modern Indian e-commerce sellers. Launch everywhere, manage from one place.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Dashboard</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Marketplaces</h4>
+        <a href="#">Amazon</a>
+        <a href="#">Flipkart</a>
+        <a href="#">Meesho</a>
+        <a href="#">All 25+ →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 DharmlokSync. All rights reserved.</span>
+      <span>Made with ♥ for Indian sellers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FULL DASHBOARD PAGE -->
+<div id="dashboard-page">
+  <div class="full-dash-nav">
+    <div class="logo" style="font-size:16px">Dharmlok<span style="color:var(--accent)">Sync</span></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <span style="font-size:13px;color:var(--text2)">Welcome, Rahul Shah</span>
+      <button class="btn btn-ghost" style="font-size:12px;padding:7px 14px;" onclick="closeDash()">✕ Close</button>
+    </div>
+  </div>
+  <div class="full-dash-body">
+    <div class="full-sidebar">
+      <div style="padding:12px 20px 16px;font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</div>
+      <div class="sidebar-item active" onclick="showTab('overview',this)"><span class="sidebar-icon">🏠</span> Overview</div>
+      <div class="sidebar-item" onclick="showTab('platforms',this)"><span class="sidebar-icon">🛒</span> Marketplaces</div>
+      <div class="sidebar-item" onclick="showTab('products',this)"><span class="sidebar-icon">📦</span> Products</div>
+      <div class="sidebar-item" onclick="showTab('analytics',this)"><span class="sidebar-icon">📈</span> Analytics</div>
+      <div class="sidebar-item" onclick="showTab('reviews',this)"><span class="sidebar-icon">⭐</span> Reviews</div>
+      <div class="sidebar-item" onclick="showTab('apikeys',this)"><span class="sidebar-icon">🔗</span> API Keys</div>
+    </div>
+    <div class="full-main" id="full-main-content"></div>
+  </div>
+</div>
+
+<script>
+// PLATFORMS DATA
+const platforms = [
+  {name:'Amazon',emoji:'🛒',rev:'₹7.2L',orders:1840,status:'connected'},
+  {name:'Flipkart',emoji:'🛍️',rev:'₹4.8L',orders:1220,status:'connected'},
+  {name:'Meesho',emoji:'👗',rev:'₹2.1L',orders:890,status:'connected'},
+  {name:'Myntra',emoji:'👠',rev:'₹1.8L',orders:430,status:'connected'},
+  {name:'Shopify',emoji:'🏪',rev:'₹1.6L',orders:312,status:'connected'},
+  {name:'Nykaa',emoji:'💄',rev:'₹0.9L',orders:218,status:'connected'},
+  {name:'JioMart',emoji:'🛒',rev:'₹0.7L',orders:192,status:'connected'},
+  {name:'Snapdeal',emoji:'💸',rev:'₹0.4L',orders:144,status:'connected'},
+  {name:'Ajio',emoji:'👔',rev:'₹0.3L',orders:98,status:'connected'},
+  {name:'Tata Cliq',emoji:'🏬',rev:'₹0.2L',orders:64,status:'connected'},
+  {name:'Etsy',emoji:'🎨',rev:'—',orders:0,status:'disconnected'},
+  {name:'eBay',emoji:'🔨',rev:'—',orders:0,status:'disconnected'},
+  {name:'Walmart',emoji:'🏪',rev:'—',orders:0,status:'disconnected'},
+  {name:'AliExpress',emoji:'🌏',rev:'—',orders:0,status:'disconnected'},
+  {name:'Alibaba',emoji:'🇨🇳',rev:'—',orders:0,status:'disconnected'},
+  {name:'Facebook Marketplace',emoji:'📘',rev:'—',orders:0,status:'disconnected'},
+  {name:'Instagram Shop',emoji:'📸',rev:'—',orders:0,status:'disconnected'},
+  {name:'Google Shopping',emoji:'🔍',rev:'—',orders:0,status:'disconnected'},
+  {name:'BigCommerce',emoji:'⚙️',rev:'—',orders:0,status:'disconnected'},
+  {name:'WooCommerce',emoji:'🐘',rev:'—',orders:0,status:'disconnected'},
+  {name:'Magento',emoji:'🔥',rev:'—',orders:0,status:'disconnected'},
+  {name:'Paytm Mall',emoji:'💰',rev:'—',orders:0,status:'disconnected'},
+  {name:'FirstCry',emoji:'🍼',rev:'—',orders:0,status:'disconnected'},
+  {name:'Pepperfry',emoji:'🪑',rev:'—',orders:0,status:'disconnected'},
+  {name:'Indiamart',emoji:'🤝',rev:'—',orders:0,status:'disconnected'},
+];
+
+const products = [
+  {name:'Handcrafted Leather Wallet',price:'₹999',amazon:284,flipkart:192,orders:476,stock:340,status:'Active'},
+  {name:'Organic Cotton Kurta',price:'₹1,499',amazon:198,flipkart:310,orders:508,stock:72,status:'Low Stock'},
+  {name:'Wooden Serving Tray',price:'₹1,299',amazon:122,flipkart:88,orders:210,stock:185,status:'Active'},
+  {name:'Terracotta Planter Set',price:'₹699',amazon:334,flipkart:220,orders:554,stock:290,status:'Active'},
+  {name:'Bamboo Water Bottle',price:'₹549',amazon:88,flipkart:144,orders:232,stock:48,status:'Low Stock'},
+  {name:'Hand Block Print Saree',price:'₹2,999',amazon:62,flipkart:44,orders:106,stock:210,status:'Active'},
+  {name:'Jute Shopping Bag',price:'₹349',amazon:410,flipkart:280,orders:690,stock:580,status:'Active'},
+];
+
+const reviews = [
+  {platform:'Amazon',stars:'★★★★★',text:'Quality is absolutely top-notch! Received it quickly and the packaging was very premium. Will definitely order again.',sentiment:'Positive'},
+  {platform:'Flipkart',stars:'★★★★☆',text:'Good product overall. Delivery was a bit delayed but the quality made up for it. Happy with the purchase.',sentiment:'Positive'},
+  {platform:'Meesho',stars:'★★★☆☆',text:'The product is decent but slightly different from the photos. Customer support was helpful when I reached out.',sentiment:'Neutral'},
+  {platform:'Myntra',stars:'★★★★★',text:'Exactly as described. The fabric quality is excellent, perfect for gifting. Already recommended to 3 friends!',sentiment:'Positive'},
+];
+
+// MARQUEE
+const mq = document.getElementById('marquee');
+const names = platforms.map(p=>p.name);
+const full = [...names,...names];
+mq.innerHTML = full.map(n=>`<span class="platform-tag"><span class="dot"></span>${n}</span>`).join('');
+
+// FADE IN
+const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// MINI BAR CHART
+const bars = [
+  {label:'Amazon',val:72,color:'#4F9CF9'},
+  {label:'Flipkart',val:48,color:'#FFD700'},
+  {label:'Meesho',val:21,color:'#38D9A9'},
+  {label:'Shopify',val:16,color:'#FF6B9D'},
+  {label:'Nykaa',val:9,color:'#A855F7'},
+];
+const bc = document.getElementById('barChart');
+if(bc){
+  const max = Math.max(...bars.map(b=>b.val));
+  bc.innerHTML = bars.map(b=>`<div class="bar" style="height:${(b.val/max)*100}%;background:${b.color};opacity:.85" title="${b.label}: ₹${b.val}L"></div>`).join('');
+}
+
+// MINI LINE CHART
+const lc = document.getElementById('lineChart');
+if(lc){
+  const pts = [18,22,19,28,24,35,31,42,38,50,45,58,54,62,60,72,68,78,74,82,85,90,88,94,91,96,92,98,95,100];
+  const w=200,h=60;
+  const xStep=w/(pts.length-1);
+  const min=Math.min(...pts),max=Math.max(...pts);
+  const scale=v=>h-((v-min)/(max-min))*(h-8)-4;
+  const path=pts.map((v,i)=>`${i===0?'M':'L'}${(i*xStep).toFixed(1)},${scale(v).toFixed(1)}`).join(' ');
+  const area=path+` L${((pts.length-1)*xStep).toFixed(1)},${h} L0,${h} Z`;
+  lc.innerHTML=`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4F9CF9" stop-opacity=".25"/><stop offset="100%" stop-color="#4F9CF9" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#lg)"/><path d="${path}" fill="none" stroke="#4F9CF9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  lc.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  lc.setAttribute('preserveAspectRatio','none');
+}
+
+// DASHBOARD
+function openDash(){
+  document.getElementById('dashboard-page').classList.add('open');
+  document.body.style.overflow='hidden';
+  showTab('overview',null);
+}
+function closeDash(){
+  document.getElementById('dashboard-page').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function showTab(tab, el){
+  if(el){
+    document.querySelectorAll('.full-sidebar .sidebar-item').forEach(i=>i.classList.remove('active'));
+    el.classList.add('active');
+  }
+  const main = document.getElementById('full-main-content');
+  if(tab==='overview') main.innerHTML = overviewHTML();
+  else if(tab==='platforms') main.innerHTML = platformsHTML();
+  else if(tab==='products') main.innerHTML = productsHTML();
+  else if(tab==='analytics') main.innerHTML = analyticsHTML();
+  else if(tab==='reviews') main.innerHTML = reviewsHTML();
+  else if(tab==='apikeys') main.innerHTML = apikeysHTML();
+  // draw charts if needed
+  setTimeout(()=>{drawFullCharts(tab)},50);
+}
+
+function overviewHTML(){
+  return `<div class="full-section">
+    <div class="dash-topbar">
+      <div class="dash-title" style="font-size:22px">Overview</div>
+      <button class="btn btn-primary" style="font-size:13px;padding:8px 18px">+ Add Platform</button>
+    </div>
+    <div class="summary-cards" style="grid-template-columns:repeat(4,1fr)">
+      <div class="sum-card"><div class="sum-label">Total Revenue</div><div class="sum-val">₹18.4L</div><div class="sum-change up">↑ 23% vs last month</div></div>
+      <div class="sum-card"><div class="sum-label">Total Orders</div><div class="sum-val">4,832</div><div class="sum-change up">↑ 18% vs last month</div></div>
+      <div class="sum-card"><div class="sum-label">Top Platform</div><div class="sum-val">Amazon</div><div class="sum-change" style="color:var(--accent)">₹7.2L revenue</div></div>
+      <div class="sum-card"><div class="sum-label">Revenue Growth</div><div class="sum-val">+23%</div><div class="sum-change up">↑ vs last month</div></div>
+    </div>
+  </div>
+  <div class="full-section">
+    <div class="section-title">Revenue by Platform</div>
+    <div class="analytics-row">
+      <div class="anal-card"><div style="font-size:13px;color:var(--text3);margin-bottom:10px">Platform breakdown (₹L)</div><div id="full-bar-chart" style="display:flex;align-items:flex-end;gap:10px;height:120px"></div><div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap" id="bar-legend"></div></div>
+      <div class="anal-card"><div style="font-size:13px;color:var(--text3);margin-bottom:10px">30-day revenue trend</div><svg id="full-line-chart" style="width:100%;height:120px"></svg></div>
+      <div class="anal-card"><div style="font-size:13px;color:var(--text3);margin-bottom:16px">Top performing products</div>
+        ${['Jute Shopping Bag','Terracotta Planter','Handcrafted Wallet'].map((p,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:13px;color:var(--text2)">${i+1}. ${p}</span><span style="font-size:13px;font-weight:700;color:var(--accent)">${['₹2.4L','₹1.9L','₹1.6L'][i]}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function platformsHTML(){
+  return `<div class="full-section">
+    <div class="dash-topbar"><div class="dash-title" style="font-size:22px">All Marketplaces (25)</div><button class="btn btn-primary" style="font-size:13px;padding:8px 18px">+ Connect New</button></div>
+    <div class="all-platforms-grid">
+      ${platforms.map(p=>`
+        <div class="platform-card">
+          <div style="font-size:28px;margin-bottom:8px">${p.emoji}</div>
+          <div class="plat-header">
+            <div class="plat-name">${p.name}</div>
+            <span class="plat-mini-status ${p.status==='connected'?'connected':'notconn'}">${p.status==='connected'?'● Live':'○ Off'}</span>
+          </div>
+          <div class="plat-rev">${p.rev}</div>
+          ${p.orders>0?`<div class="plat-stat">${p.orders} orders this month</div>`:'<div class="plat-stat" style="color:var(--text3)">Not connected</div>'}
+          <div class="plat-actions" style="margin-top:10px">
+            ${p.status==='connected'?`<button class="mini-btn sync">⟳ Sync</button><button class="mini-btn">Details</button>`:`<button class="mini-btn sync">+ Connect</button>`}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function productsHTML(){
+  return `<div class="full-section">
+    <div class="dash-topbar"><div class="dash-title" style="font-size:22px">All Products</div><button class="btn btn-primary" style="font-size:13px;padding:8px 18px">+ Add Product</button></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+    <table class="product-table">
+      <thead><tr><th>Product Name</th><th>Price</th><th>Amazon</th><th>Flipkart</th><th>Total Orders</th><th>Stock</th><th>Status</th></tr></thead>
+      <tbody>
+        ${products.map(p=>`<tr>
+          <td>${p.name}</td><td>${p.price}</td><td>${p.amazon}</td><td>${p.flipkart}</td><td>${p.orders}</td><td>${p.stock}</td>
+          <td><span class="status-badge ${p.status==='Active'?'active-badge':'low-badge'}">${p.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+  </div>`;
+}
+
+function analyticsHTML(){
+  return `<div class="full-section">
+    <div class="dash-topbar"><div class="dash-title" style="font-size:22px">Analytics</div></div>
+    <div class="analytics-row">
+      <div class="anal-card" style="grid-column:span 2">
+        <div style="font-size:13px;color:var(--text3);margin-bottom:14px">Sales comparison by platform</div>
+        <div id="anal-bar" style="display:flex;align-items:flex-end;gap:12px;height:160px"></div>
+        <div id="anal-legend" style="display:flex;gap:14px;margin-top:12px;flex-wrap:wrap"></div>
+      </div>
+      <div class="anal-card">
+        <div style="font-size:13px;color:var(--text3);margin-bottom:14px">Revenue by platform (%)</div>
+        <svg id="donut-chart" viewBox="0 0 120 120" style="width:120px;display:block;margin:0 auto"></svg>
+        <div id="donut-legend" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function reviewsHTML(){
+  return `<div class="full-section">
+    <div class="dash-topbar"><div class="dash-title" style="font-size:22px">Reviews</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+      <div class="sum-card"><div class="sum-label">Average Rating</div><div class="sum-val">4.3 ★</div><div class="sum-change up">Across all platforms</div></div>
+      <div class="sum-card"><div class="sum-label">Total Reviews</div><div class="sum-val">1,248</div><div class="sum-change up">↑ 84 this month</div></div>
+    </div>
+    ${reviews.map(r=>`<div class="review-card">
+      <div class="review-platform">${r.platform}</div>
+      <div class="stars">${r.stars}</div>
+      <div class="review-text">${r.text}</div>
+      <span class="review-sentiment positive">● ${r.sentiment}</span>
+    </div>`).join('')}
+  </div>`;
+}
+
+function apikeysHTML(){
+  const apiList = [
+    {name:'Amazon SP-API',status:'connected',key:'amzn_****_8a2f'},
+    {name:'Flipkart Seller API',status:'connected',key:'fk_****_92bc'},
+    {name:'Meesho API',status:'connected',key:'ms_****_7d1a'},
+    {name:'Shopify Admin API',status:'connected',key:'shop_****_3e5c'},
+    {name:'Etsy Open API',status:'disconnected',key:'—'},
+    {name:'eBay Developer API',status:'disconnected',key:'—'},
+  ];
+  return `<div class="full-section">
+    <div class="dash-topbar"><div class="dash-title" style="font-size:22px">API Keys & Connections</div><button class="btn btn-primary" style="font-size:13px;padding:8px 18px">+ Add Integration</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${apiList.map(a=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">${a.name}</div><div style="font-size:12px;color:var(--text3);font-family:monospace">${a.key}</div></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="plat-mini-status ${a.status==='connected'?'connected':'notconn'}">${a.status==='connected'?'● Connected':'○ Not Connected'}</span>
+          <button class="mini-btn ${a.status==='connected'?'sync':''}">${a.status==='connected'?'Reconnect':'Connect'}</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function drawFullCharts(tab){
+  const colors=['#4F9CF9','#FFD700','#38D9A9','#FF6B9D','#A855F7','#FF8C42','#6EE7B7'];
+  const barsData=[
+    {label:'Amazon',val:72},{label:'Flipkart',val:48},{label:'Meesho',val:21},
+    {label:'Shopify',val:16},{label:'Nykaa',val:9},{label:'JioMart',val:7},{label:'Others',val:8},
+  ];
+
+  if(tab==='overview'){
+    const fbc=document.getElementById('full-bar-chart');
+    const leg=document.getElementById('bar-legend');
+    if(fbc){
+      const max=Math.max(...barsData.map(b=>b.val));
+      fbc.innerHTML=barsData.map((b,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;background:${colors[i]};height:${(b.val/max)*100}%;border-radius:3px 3px 0 0;opacity:.85"></div><span style="font-size:10px;color:var(--text3)">${b.label}</span></div>`).join('');
+    }
+    if(leg) leg.innerHTML=barsData.map((b,i)=>`<span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)"><span style="width:8px;height:8px;border-radius:2px;background:${colors[i]};display:inline-block"></span>${b.label}: ₹${b.val}L</span>`).join('');
+    const flc=document.getElementById('full-line-chart');
+    if(flc){
+      const pts=[18,22,19,28,24,35,31,42,38,50,45,58,54,62,60,72,68,78,74,82,85,90,88,94,91,96,92,98,95,100];
+      const W=flc.clientWidth||300,H=120;
+      const xS=W/(pts.length-1),mn=Math.min(...pts),mx=Math.max(...pts);
+      const sc=v=>H-((v-mn)/(mx-mn))*(H-12)-6;
+      const path=pts.map((v,i)=>`${i===0?'M':'L'}${(i*xS).toFixed(1)},${sc(v).toFixed(1)}`).join(' ');
+      const area=path+` L${((pts.length-1)*xS).toFixed(1)},${H} L0,${H} Z`;
+      flc.innerHTML=`<defs><linearGradient id="flg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4F9CF9" stop-opacity=".3"/><stop offset="100%" stop-color="#4F9CF9" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#flg)"/><path d="${path}" fill="none" stroke="#4F9CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      flc.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    }
+  }
+
+  if(tab==='analytics'){
+    const ab=document.getElementById('anal-bar');
+    const al=document.getElementById('anal-legend');
+    if(ab){
+      const max=Math.max(...barsData.map(b=>b.val));
+      ab.innerHTML=barsData.map((b,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:var(--text2)">₹${b.val}L</span><div style="width:100%;background:${colors[i]};height:${(b.val/max)*100}%;border-radius:4px 4px 0 0"></div><span style="font-size:10px;color:var(--text3)">${b.label}</span></div>`).join('');
+    }
+    if(al) al.innerHTML=barsData.map((b,i)=>`<span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)"><span style="width:8px;height:8px;border-radius:2px;background:${colors[i]};display:inline-block"></span>${b.label}</span>`).join('');
+
+    // simple donut
+    const dc=document.getElementById('donut-chart');
+    const dl=document.getElementById('donut-legend');
+    if(dc){
+      const total=barsData.reduce((s,b)=>s+b.val,0);
+      let cumulative=0;
+      const cx=60,cy=60,r=48,inner=30;
+      const slices=barsData.map((b,i)=>{
+        const pct=b.val/total;
+        const startAngle=cumulative*2*Math.PI-Math.PI/2;
+        cumulative+=pct;
+        const endAngle=cumulative*2*Math.PI-Math.PI/2;
+        const x1=cx+r*Math.cos(startAngle),y1=cy+r*Math.sin(startAngle);
+        const x2=cx+r*Math.cos(endAngle),y2=cy+r*Math.sin(endAngle);
+        const ix1=cx+inner*Math.cos(startAngle),iy1=cy+inner*Math.sin(startAngle);
+        const ix2=cx+inner*Math.cos(endAngle),iy2=cy+inner*Math.sin(endAngle);
+        const large=pct>0.5?1:0;
+        return `<path d="M${ix1.toFixed(1)},${iy1.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} L${ix2.toFixed(1)},${iy2.toFixed(1)} A${inner},${inner} 0 ${large},0 ${ix1.toFixed(1)},${iy1.toFixed(1)} Z" fill="${colors[i]}" opacity=".85"/>`;
+      });
+      dc.innerHTML=slices.join('')+`<text x="60" y="56" text-anchor="middle" fill="#F0F4FF" font-size="11" font-family="Syne">Total</text><text x="60" y="70" text-anchor="middle" fill="#F0F4FF" font-size="10" font-family="DM Sans">₹181L</text>`;
+      if(dl) dl.innerHTML=barsData.slice(0,4).map((b,i)=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${colors[i]};display:inline-block"></span><span style="color:var(--text2)">${b.label}</span></span><span style="color:var(--text);font-weight:600">${Math.round(b.val/181*100)}%</span></div>`).join('')+'<div style="font-size:11px;color:var(--text3);margin-top:4px">+ 3 more platforms</div>';
+    }
+  }
+}
+
+// initial state
+document.getElementById('full-main-content').innerHTML = '';
+</script>
+</body>
+</html>
